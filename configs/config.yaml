@@ -1,0 +1,74 @@
+project:
+  name: retail-search-ranking-engine
+  random_seed: 42
+
+data:
+  path: data
+  supported_formats: [csv, parquet, json, jsonl]
+  demo_rows: 250
+  column_aliases:
+    product_id: [product_id, id, sku, item_id, asin]
+    title: [title, product_title, name, product_name]
+    description: [description, product_description, details, long_description]
+    brand: [brand, brand_name, manufacturer]
+    category: [category, category_name, taxonomy, department]
+    price: [price, sale_price, list_price]
+    rating: [rating, average_rating, stars]
+    review_count: [review_count, reviews, num_reviews]
+    inventory: [inventory, stock, stock_qty, quantity]
+    popularity: [popularity, sales_rank, views, purchases]
+    search_keywords: [search_keywords, keywords, search_terms]
+    click_data: [clicks, click_count, ctr]
+    purchase_data: [purchases, conversions, conversion_count]
+
+preprocessing:
+  remove_stopwords: true
+  lemmatize: true
+  stem: false
+  min_token_length: 2
+
+index:
+  name: retail_products
+  bm25:
+    k1: 1.5
+    b: 0.75
+  elasticsearch:
+    enabled: false
+    url: http://localhost:9200
+
+embeddings:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  fallback: tfidf
+  normalize: true
+  batch_size: 64
+
+vector_search:
+  backend: numpy
+  metric: cosine
+  faiss_index_path: models/faiss.index
+  embeddings_path: models/product_embeddings.npy
+
+retrieval:
+  top_k: 20
+  hybrid:
+    bm25_weight: 0.55
+    dense_weight: 0.45
+    rrf_k: 60
+
+ranking:
+  model_type: sklearn_gbdt
+  model_path: models/ltr_model.joblib
+  synthetic_labels: true
+
+autocomplete:
+  max_suggestions: 10
+  min_prefix_length: 2
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  default_top_k: 10
+
+monitoring:
+  prometheus_enabled: true
+

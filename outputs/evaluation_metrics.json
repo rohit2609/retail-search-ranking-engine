@@ -1,0 +1,10 @@
+{
+  "ndcg@10": 1.0,
+  "mrr": 1.0,
+  "map": 1.0,
+  "precision@10": 1.0,
+  "recall@10": 1.0,
+  "hit_rate@10": 1.0,
+  "latency_ms": 4.396,
+  "coverage": 0.2
+}

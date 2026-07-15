@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retail-search-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: retail-search-api
+  template:
+    metadata:
+      labels:
+        app: retail-search-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/OWNER/retail-search-ranking-engine:latest
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+

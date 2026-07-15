@@ -1,0 +1,27 @@
+{
+  "row_count": 250,
+  "column_count": 15,
+  "missing_values": {
+    "product_id": 0,
+    "title": 0,
+    "description": 0,
+    "brand": 0,
+    "category": 0,
+    "price": 0,
+    "rating": 0,
+    "review_count": 0,
+    "inventory": 0,
+    "popularity": 0,
+    "search_keywords": 0,
+    "click_data": 0,
+    "purchase_data": 0,
+    "canonical_text": 0,
+    "clean_text": 0
+  },
+  "duplicate_products": 0,
+  "missing_titles": 0,
+  "missing_descriptions": 0,
+  "invalid_categories": 0,
+  "invalid_prices": 0,
+  "duplicate_skus": 0
+}
